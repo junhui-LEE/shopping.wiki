@@ -1,5 +1,5 @@
-1)회원시스템
------------
+# 회원시스템
+
 ### 사용자는 회원 등록(회원가입)버튼을 누른다.</br>
 **POST,GET** / 서버주소 / register / add==> 여기로 요청을 보낸다. <br>
 &nbsp;&nbsp; return "registerForm"; <br> 
@@ -9,21 +9,19 @@
 `**POST** / 서버주소 / register / save ==> 여기로 요청을 보낸다. <br>
 * Request<br>
    {
-      <br> id : string
-      <br> pwd : string 
-      <br> name : string 
-      <br> email  : string 
-      <br> birth : string <br>
+      <br> &emsp;&emsp;id : string
+      <br> &emsp;&emsp;pwd : string 
+      <br> &emsp;&emsp;name : string 
+      <br> &emsp;&emsp;email  : string 
+      <br> &emsp;&emsp;birth : string <br>
    }<br><br>
 * Response<br> 
    {<br>
-      code : 200, <br>
-      message : Success<br>
+      &emsp;&emsp;code : 200, <br>
+      &emsp;&emsp;message : Success<br>
    }<br>
 유효성 검사를 통과하면 DB에 신규회원 정보를 저장하고 return "registerInfo"; <br> 
 유효성 검사를 실패하면 return "forward: /register/add"; <br> 
-
-
 
 ### 사용자는 (index페이지의)로그인 버튼을 누른다.</br>
 계정을 가진 사용자가 로그인을 하려는 상황<br><br>
@@ -35,54 +33,63 @@
 `**POST** / 서버주소 / login / login==> 여기로 요청을 보낸다. <br>
 * Request<br>
    {
-      <br> id  : string
-      <br> pwd : string 
-      <br> toURL : string
-      <br> rememberId : boolean
-      <br> request : HttpServletRequest
-      <br> response : HttpServletResponse
+      <br> &emsp;&emsp;id  : string
+      <br> &emsp;&emsp;pwd : string 
+      <br> &emsp;&emsp;toURL : string
+      <br> &emsp;&emsp;rememberId : boolean
+      <br> &emsp;&emsp;request : HttpServletRequest
+      <br> &emsp;&emsp;response : HttpServletResponse
    }<br><br>
 * Response<br> 
    {<br>
-       code : 300 <br>
-       message : Redirect <br>
+       &emsp;&emsp;code : 300 <br>
+       &emsp;&emsp;message : Redirect <br>
    }<br>
 
 ### 사용자는 로그아웃 버튼을 누른다.</br>
 `**GET** / 서버주소 / login / logout==> 여기로 요청을 보낸다. <br>
 * Request<br>
    {<br>
-     session : HttpSession<br>
+     &emsp;&emsp;session : HttpSession<br>
    }<br><br>
 * Response<br> 
    {<br>
-       code : 300 <br>
-       message : Redirect <br>
+       &emsp;&emsp;code : 300 <br>
+       &emsp;&emsp;message : Redirect <br>
    }<br>
 
 
+# 게시판
+
+### 사용자는 게시물목록에서 "글쓰기"버튼을 누른다. </br>
+`**GET** / 서버주소 / write ==> 여기로 요청을 보낸다. <br>
+* Request<br>
+   {<br>
+    
+   }<br><br>
+* Response<br> 
+   {<br>
+       code : 200 <br>
+   }<br>
+&nbsp;&nbsp; return "board"; 
+
+### 사용자는 게시판에 내용을 쓰고"등록"버튼을 누른다. </br>
+`**POST** / 서버주소 / write ==> 여기로 요청을 보낸다. <br>
+* Request<br>
+   {<br>
+    BoardDto boardDto
+    RedirectAttributes rattr
+   }<br><br>
+* Response<br> 
+   {<br>
+       code : 200 <br>
+   }<br>
+&nbsp;&nbsp; return "board"; 
 
 
-
-
-
-
+**
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ### 사용자는 회원 수정(개인정보 수정)한다.
 개인정보 수정하는 상황 
